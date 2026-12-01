@@ -6,6 +6,7 @@ int akinatorTest(treeNode_t** node) {
 
     do {
         scanf("%255s", buffer);
+	// FIXME: magic numbers: 4, 6
         if (strncmp(buffer, "да", 4) == 0) {
             if (!(*node)->left) {
                 printf("поздравляю!! ваш персонаж - %s\n", (*node)->data);
@@ -48,6 +49,7 @@ void createNewObject(treeNode_t** node) {
 }
 
 void nodeMakeBranches(treeNode_t* tree) {
+	// FIXME: assert
     treeNode_t* left_tree  = (treeNode_t*)calloc(1, sizeof(treeNode_t));
     treeNode_t* right_tree = (treeNode_t*)calloc(1, sizeof(treeNode_t));
 
@@ -62,6 +64,7 @@ void nodeMakeBranches(treeNode_t* tree) {
 }
 
 treeNode_t* createNode(const char** ptr) {
+	// FIXME: assert
     int i = 0;
     char buffer[MAX_SIZE] = "";
     treeNode_t* node;
@@ -95,6 +98,7 @@ treeNode_t* createNode(const char** ptr) {
 }
 
 treeNode_t* preOrderRead(const char* file_name) {
+	// FIXME: assert
     char* buffer;
     FILE* file = fopen(file_name, "r");
 
@@ -105,6 +109,7 @@ treeNode_t* preOrderRead(const char* file_name) {
     fstat(fileno(file), &file_info);
 
     buffer = (char*)malloc((size_t)(file_info.st_size) + 1);
+    // FIXME: assert after malloc
     size_t count_chars = fread(buffer, 1, (size_t)(file_info.st_size), file);
     buffer[count_chars] = '\0';
     fclose(file);
@@ -117,6 +122,7 @@ treeNode_t* preOrderRead(const char* file_name) {
 }
 
 void treeTextReturn(treeNode_t* tree, const char* filename) {
+	// FIXME: assert
     FILE* file = fopen(filename, "w");
     if (!file) return;
     treePrint(tree, file);
@@ -124,6 +130,7 @@ void treeTextReturn(treeNode_t* tree, const char* filename) {
 }
 
 void treePrint(treeNode_t* tree, FILE* file) {
+	// FIXME: assert
     fprintf(file, "(");
     fprintf(file, "\"%s\"", tree->data);
 
@@ -133,6 +140,7 @@ void treePrint(treeNode_t* tree, FILE* file) {
 }
 
 void nodeDumpInit(treeNode_t* node, FILE* graph) {
+	// FIXME: assert
     fprintf(graph, 
         "node%p [shape=none, margin=0, label=<\n"                                                           
         "<table border=\"0\" cellborder=\"1\" cellspacing=\"0\" cellpadding=\"4\" bgcolor=\"#99FF99\">\n" 
@@ -146,6 +154,7 @@ void nodeDumpInit(treeNode_t* node, FILE* graph) {
 }
 
 void nodeDumpLink(treeNode_t* node, FILE* graph) {
+	// FIXME: assert
     if (node->left) {
         fprintf(graph, "node%p -> node%p;\n", (void*)node, (void*)node->left);
         nodeDumpLink(node->left, graph);
@@ -157,6 +166,7 @@ void nodeDumpLink(treeNode_t* node, FILE* graph) {
 }
 
 void treeDump(treeNode_t* tree) {
+	// FIXME: assert
     FILE* graph = fopen("graph.dot", "w");
     fprintf(graph, "digraph G {\n");
 
